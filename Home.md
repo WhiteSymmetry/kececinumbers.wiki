@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.15377660.svg)](https://doi.org/10.5281/zenodo.15377660)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.*.svg)](https://doi.org/10.5281/zenodo.*)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.15381417.svg)](https://doi.org/10.5281/zenodo.15381417)
 
 [![Anaconda-Server Badge](https://anaconda.org/bilgi/kececinumbers/badges/version.svg)](https://anaconda.org/bilgi/kececinumbers)
 [![Anaconda-Server Badge](https://anaconda.org/bilgi/kececinumbers/badges/latest_release_date.svg)](https://anaconda.org/bilgi/kececinumbers)
@@ -12,7 +12,7 @@
 [![Anaconda-Server Badge](https://anaconda.org/bilgi/kececinumbers/badges/license.svg)](https://anaconda.org/bilgi/kececinumbers)
 
 [![Open Source](https://img.shields.io/badge/Open%20Source-Open%20Source-brightgreen.svg)](https://opensource.org/)
-[![Documentation Status](https://app.readthedocs.org/projects/kececinumbers/badge/?0.1.2=main)](https://kececinumbers.readthedocs.io/en/latest)
+[![Documentation Status](https://app.readthedocs.org/projects/kececinumbers/badge/?0.2.0=main)](https://kececinumbers.readthedocs.io/en/latest)
 
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/10536/badge)](https://www.bestpractices.dev/projects/10536)
 
@@ -117,6 +117,52 @@ Enter the number of iterations (positive integer: e.g., 30):  30
 ![Keçeci Numbers Example](https://github.com/WhiteSymmetry/kececinumbers/blob/main/examples/kn-5.png?raw=true)
 
 ---
+# Keçeci Prime Number
+
+```python
+import matplotlib.pyplot as plt
+import kececinumbers as kn
+
+
+print("--- Interactive Test ---")
+seq_interactive = kn.get_interactive()
+if seq_interactive:
+    kn.plot_numbers(seq_interactive, "Keçeci Numbers")
+
+print("\n--- Random Type Test (60 Keçeci Steps) ---")
+# num_iterations burada Keçeci adımı sayısıdır
+seq_random = kn.get_random_type(num_iterations=60) 
+if seq_random:
+    kn.plot_numbers(seq_random, "Random Type Keçeci Numbers")
+
+print("\n--- Fixed Params Test (Complex, 60 Keçeci Steps) ---")
+seq_fixed = kn.get_with_params(
+    kececi_type_choice=kn.TYPE_COMPLEX, 
+    iterations=60, 
+    start_value_raw="1+2j", 
+    add_value_base_scalar=3.0
+)
+if seq_fixed:
+    kn.plot_numbers(seq_fixed, "Fixed Params (Complex) Keçeci Numbers")
+
+# İsterseniz find_kececi_prime_number'ı ayrıca da çağırabilirsiniz:
+if seq_fixed:
+    kpn_direct = kn.find_kececi_prime_number(seq_fixed)
+    if kpn_direct is not None:
+        print(f"\nDirect call to find_kececi_prime_number for fixed numbers: {kpn_direct}")
+```
+
+Generated Keçeci Sequence (first 20 of 121): [4, 11, 12, 4, 11, 10, 5, 12, 4, 11, 12, 6, 13, 12, 4, 11, 12, 6, 13, 12]...
+Keçeci Prime Number for this sequence: 11
+
+--- Random Type Test (60 Keçeci Steps) ---
+
+Randomly selected Keçeci Number Type: 1 (Positive Integer)
+
+Generated Keçeci Sequence (using get_with_params, first 20 of 61): [0, 9, 3, 12, 6, 15, 5, 14, 7, 16, 8, 17, 18, 6, 15, 5, 14, 7, 16, 8]...
+Keçeci Prime Number for this sequence: 17
+
+---
 
 ## License / Lisans
 
@@ -146,9 +192,9 @@ If this library was useful to you in your research, please cite us. Following th
   month        = may,
   year         = 2025,
   publisher    = {Zenodo},
-  version      = {1.0.0},
-  doi          = {10.5281/zenodo.},
-  url          = {https://doi.org/10.5281/zenodo.},
+  version      = {0.2.0},
+  doi          = {10.5281/zenodo.15381417},
+  url          = {https://doi.org/10.5281/zenodo.15381417},
 }
 ```
 
@@ -157,13 +203,12 @@ If this library was useful to you in your research, please cite us. Following th
 ```
 Keçeci, M. (2025). kececinumbers (0.1.0). PyPI, Anaconda, GitHub, Zenodo. https://doi.org/10.5281/zenodo.15377660
 
-Keçeci, M. (2025). Keçeci Numbers. https://doi.org/10.5281/zenodo.
+Keçeci, M. (2025). kececinumbers (0.2.0). GitHub, PyPI, Anaconda, Zenodo. https://doi.org/10.5281/zenodo.15381417
 ```
 
 ### Chicago
 ```
 Keçeci, Mehmet. "kececinumbers". PyPI, Anaconda, GitHub, Zenodo, 01 May 2025. https://doi.org/10.5281/zenodo.15377660
 
-Keçeci, Mehmet. "Keçeci Numbers", 01 May 2025. https://doi.org/10.5281/zenodo.
+Keçeci, Mehmet. “Kececinumbers”. GitHub, PyPI, Anaconda, Zenodo, 11 May 2025. https://doi.org/10.5281/zenodo.15381417
 ```
-
