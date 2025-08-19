@@ -226,36 +226,31 @@ import kececinumbers as kn
 
 print("--- Interactive Test ---")
 
-# Adım 1: get_interactive'ten tüm verileri al
-# Not: Fonksiyon artık birden fazla değer döndürüyor.
-interactive_results = kn.get_interactive()
+# Adım 1: get_interactive'ten dönen 2 değeri al (dizi ve parametre sözlüğü)
+# Hata bu satırdaydı. Fonksiyon 2 değer döndürüyor, 5 değil.
+seq_interactive, params = kn.get_interactive()
 
 # Fonksiyon bir dizi döndürdüyse (başarılıysa) devam et
-if interactive_results and interactive_results[0]:
-    # Dönen değerleri değişkenlere ata
-    seq_interactive, type_choice, start_val, add_val, steps = interactive_results
+if seq_interactive:
+    # Adım 2: Tip numarasını ve ismini al
+    # Gerekli tüm bilgiler zaten `params` sözlüğünde mevcut.
+    type_choice = params['type_choice']
     
-    # Tip numarasını isme çevirelim
     type_names = [
         "Positive Real", "Negative Real", "Complex", "Float", "Rational", 
         "Quaternion", "Neutrosophic", "Neutro-Complex", "Hyperreal", 
         "Bicomplex", "Neutro-Bicomplex"
     ]
-    type_name = type_names[type_choice - 1]
+    # type_name'i params sözlüğüne ekleyerek raporu zenginleştirelim
+    params['type_name'] = type_names[type_choice - 1]
 
-    # Adım 2: Ayrıntılı raporu yazdır
-    params = {
-        'type_choice': type_choice,
-        'type_name': type_name,
-        'start_val': start_val,
-        'add_val': add_val,
-        'steps': steps
-    }
+    # Adım 3: Ayrıntılı raporu yazdır
+    # Fonksiyondan dönen params sözlüğünü doğrudan kullanıyoruz.
     kn.print_detailed_report(seq_interactive, params)
     
-    # Adım 3: Grafiği SADECE BİR KERE çizdir
+    # Adım 4: Grafiği çizdir
     print("\nDisplaying plot...")
-    plot_title = f"Interactive Keçeci Sequence ({type_name})"
+    plot_title = f"Interactive Keçeci Sequence ({params['type_name']})"
     kn.plot_numbers(seq_interactive, plot_title)
     plt.show()
 
@@ -265,22 +260,30 @@ else:
 
 ```python
 import matplotlib.pyplot as plt
-import random
-import numpy as np
-import math
-from fractions import Fraction
-import quaternion # pip install numpy numpy-quaternion
 import kececinumbers as kn
 
 # Matplotlib grafiklerinin notebook içinde gösterilmesini sağla
 %matplotlib inline
 
 print("Trying interactive mode (will prompt for input in the console/output area)...")
-interactive_sequence = kn.get_interactive()
-if interactive_sequence:
-    kn.plot_numbers(interactive_sequence, title="Keçeci Numbers")
 
-print("Done with examples.")
+# DÜZELTİLMİŞ KISIM:
+# get_interactive'ten dönen iki değeri ayrı değişkenlere alıyoruz.
+# 'seq' listenin kendisi, 'params' ise parametre sözlüğüdür.
+seq, params = kn.get_interactive()
+
+# Sadece dizi (seq) başarılı bir şekilde oluşturulduysa devam et
+if seq:
+    print("\nSequence generated successfully. Plotting...")
+    # plot_numbers fonksiyonuna artık doğru şekilde SADECE listeyi gönderiyoruz.
+    kn.plot_numbers(seq, title=f"Interactive Keçeci Numbers ({params.get('type_name', '')})")
+    # Grafiği göstermek için plt.show() ekleyelim
+    plt.show() 
+else:
+    print("\nSequence generation failed or was cancelled.")
+
+
+print("\nDone with examples.")
 print("Keçeci Numbers Module Loaded.")
 print("This module provides functions to generate and plot Keçeci Numbers.")
 print("Example: Use 'import kececinumbers as kn' in your script/notebook.")
@@ -290,8 +293,6 @@ print("- kn.get_with_params(kececi_type, iterations, ...)")
 print("- kn.get_random_type(iterations, ...)")
 print("- kn.plot_numbers(sequence, title)")
 print("- kn.unified_generator(...) (low-level)")
-print("\nAccess definitions with: kn.DEFINITIONS")
-print("\nAccess type constants like: kn.TYPE_COMPLEX")
 ```
 ---
 Trying interactive mode (will prompt for input in the console/output area)...
@@ -346,18 +347,31 @@ Enter the number of iterations (positive integer: e.g., 30):  30
 import matplotlib.pyplot as plt
 import kececinumbers as kn
 
-
+# ==============================================================================
+# --- Interactive Test ---
+# ==============================================================================
 print("--- Interactive Test ---")
-seq_interactive = kn.get_interactive()
-if seq_interactive:
-    kn.plot_numbers(seq_interactive, "Keçeci Numbers")
 
+# DÜZELTME: Fonksiyondan dönen 2 değeri ayrı değişkenlere alıyoruz.
+# Sadece diziye ihtiyacımız olduğu için 'params'ı şimdilik kullanmayacağız.
+seq_interactive, params_interactive = kn.get_interactive() 
+
+# Dizi başarılı bir şekilde oluşturulduysa (boş değilse) grafiği çiz
+if seq_interactive:
+    kn.plot_numbers(seq_interactive, "Interactive Keçeci Numbers")
+
+# ==============================================================================
+# --- Random Type Test (Bu kısım zaten doğruydu) ---
+# ==============================================================================
 print("\n--- Random Type Test (60 Keçeci Steps) ---")
 # num_iterations burada Keçeci adımı sayısıdır
 seq_random = kn.get_random_type(num_iterations=60) 
 if seq_random:
     kn.plot_numbers(seq_random, "Random Type Keçeci Numbers")
 
+# ==============================================================================
+# --- Fixed Params Test (Bu kısım da zaten doğruydu) ---
+# ==============================================================================
 print("\n--- Fixed Params Test (Complex, 60 Keçeci Steps) ---")
 seq_fixed = kn.get_with_params(
     kececi_type_choice=kn.TYPE_COMPLEX, 
@@ -373,6 +387,12 @@ if seq_fixed:
     kpn_direct = kn.find_kececi_prime_number(seq_fixed)
     if kpn_direct is not None:
         print(f"\nDirect call to find_kececi_prime_number for fixed numbers: {kpn_direct}")
+
+# ==============================================================================
+# --- Tüm Grafikleri Göster ---
+# ==============================================================================
+print("\nDisplaying all generated plots...")
+plt.show()
 ```
 
 Generated Keçeci Sequence (first 20 of 121): [4, 11, 12, 4, 11, 10, 5, 12, 4, 11, 12, 6, 13, 12, 4, 11, 12, 6, 13, 12]...
@@ -418,7 +438,7 @@ Keçeci, M. (2025). Keçeci Varsayımının Kuramsal ve Karşılaştırmalı Ana
 
 Keçeci, M. (2025). Keçeci Varsayımı'nın Hesaplanabilirliği: Sonlu Adımda Kararlı Yapıya Yakınsama Sorunu. WorkflowHub. https://doi.org/10.48546/workflowhub.document.44.1
 
-Keçeci, M. (2025). Keçeci Varsayımı ve Dinamik Sistemler: Farklı Başlangıç Koşullarında Yakınsama ve Döngüler. Open Science Output Articles (OSOAs), OSF.	 https://doi.org/10.17605/OSF.IO/68AFN 
+Keçeci, M. (2025). Keçeci Varsayımı ve Dinamik Sistemler: Farklı Başlangıç Koşullarında Yakınsama ve Döngüler. Open Science Output Articles (OSOAs), OSF. https://doi.org/10.17605/OSF.IO/68AFN 
 
 Keçeci, M. (2025). Keçeci Varsayımı: Periyodik Çekiciler ve Keçeci Asal Sayısı (KPN) Kavramı. Open Science Knowledge Articles (OSKAs), Knowledge Commons. https://doi.org/10.17613/g60hy-egx74
 
@@ -432,7 +452,7 @@ Keçeci, M. (2025). Keçeci Sayılarının Nötrosofik ve Hipergerçek Sayılarl
 
 Keçeci, M. (2025). kececinumbers [Data set]. figshare. https://doi.org/10.6084/m9.figshare.29816414
 
-Keçeci, M. (2025). kececinumbers [Data set]. Open Work Flow Articles (OWFAs), WorkflowHub. https://doi.org/10.48546/workflowhub.datafile.14.2
+Keçeci, M. (2025). kececinumbers [Data set]. Open Work Flow Articles (OWFAs), WorkflowHub. https://doi.org/10.48546/workflowhub.datafile.14.1; https://doi.org/10.48546/workflowhub.datafile.14.2; https://doi.org/10.48546/workflowhub.datafile.14.3
 
 Keçeci, M. (2025). kececinumbers. Open Science Articles (OSAs), Zenodo. https://doi.org/10.5281/zenodo.15377659
 
