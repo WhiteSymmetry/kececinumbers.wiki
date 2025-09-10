@@ -101,9 +101,8 @@ This flexible mechanism provides a rich framework for studying the behavior of n
 
 ---
 
-=============================================
---- MODULE CONSTANTS: KEÇECİ NUMBER TYPES ---
-=============================================
+## MODULE CONSTANTS: KEÇECİ NUMBER TYPES
+
 
 TYPE_POSITIVE_REAL = 1
 
