@@ -98,7 +98,7 @@ This flexible mechanism provides a rich framework for studying the behavior of n
 *   **Advanced Visualization:** Provides a multi-dimensional `plot_numbers` function tailored to the nature of each number system.
 *   **Keçeci Prime Number (KPN) Analysis:** Identifies the most recurring prime representation in sequences to analyze their convergence behavior.
 *   **Interactive and Programmatic Usage:** Supports both interactive parameter input (`get_interactive`) and direct use in scripts (`get_with_params`).
-*   0.7.7: 16 Numbers
+*   0.7.8: 16 Numbers
 *   0.6.7: 11 Numbers
 
 ---
@@ -142,7 +142,7 @@ TYPE_SPLIT_COMPLEX = 16
 
 ## Installation
 
-You can easily install the project using **Conda** or **Pip** but intall "**conda install -c conda-forge quaternion**"
+You can easily install the project using **Conda** or **Pip** but intall "**conda install -c conda-forge quaternion**" or "conda install -c conda-forge quaternion -y --force-reinstall"
 **is not isntall with pip or numpy-quaternion (error)**:
 
 ```bash
