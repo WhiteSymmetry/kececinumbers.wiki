@@ -69,12 +69,12 @@
 
 **Keçeci Numbers** is a Python library for generating, analyzing, and visualizing dynamic sequences inspired by the Collatz Conjecture across diverse number systems.
 
-This library provides a unified algorithm that operates on 16 different number types, from standard integers to complex algebraic structures like quaternions and neutrosophic numbers. It is designed as a tool for academic research and exploration in number theory.
+This library provides a unified algorithm that operates on 20 different number types, from standard integers to complex algebraic structures like quaternions and neutrosophic numbers. It is designed as a tool for academic research and exploration in number theory.
 
 <details>
 <summary>🇹🇷 Türkçe Açıklama (Click to expand)</summary>
 
-**Keçeci Sayıları**, Collatz Varsayımı'ndan esinlenen ve farklı sayı sistemlerinde dinamik diziler üreten, analiz eden ve görselleştiren bir Python kütüphanesidir. Bu kütüphane, tamsayılardan karmaşık sayılara, kuaterniyonlardan nötrosofik sayılara kadar 16 farklı sayı türü üzerinde çalışan birleşik bir algoritma sunar. Akademik araştırmalar ve sayı teorisindeki keşifler için bir araç olarak tasarlanmıştır.
+**Keçeci Sayıları**, Collatz Varsayımı'ndan esinlenen ve farklı sayı sistemlerinde dinamik diziler üreten, analiz eden ve görselleştiren bir Python kütüphanesidir. Bu kütüphane, tamsayılardan karmaşık sayılara, kuaterniyonlardan nötrosofik sayılara kadar 20 farklı sayı türü üzerinde çalışan birleşik bir algoritma sunar. Akademik araştırmalar ve sayı teorisindeki keşifler için bir araç olarak tasarlanmıştır.
 
 </details>
 
@@ -93,11 +93,12 @@ This flexible mechanism provides a rich framework for studying the behavior of n
 
 ## Key Features
 
-*   **16 Different Number Types:** Supports integers, rationals, complex numbers, quaternions, neutrosophic numbers, and more.
+*   **20 Different Number Types:** Supports integers, rationals, complex numbers, quaternions, neutrosophic numbers, and more.
 *   **Unified Generator:** Uses a single, consistent `unified_generator` algorithm for all number types.
 *   **Advanced Visualization:** Provides a multi-dimensional `plot_numbers` function tailored to the nature of each number system.
 *   **Keçeci Prime Number (KPN) Analysis:** Identifies the most recurring prime representation in sequences to analyze their convergence behavior.
 *   **Interactive and Programmatic Usage:** Supports both interactive parameter input (`get_interactive`) and direct use in scripts (`get_with_params`).
+*   0.7.9: 20 Numbers
 *   0.7.8: 16 Numbers
 *   0.6.7: 11 Numbers
 
@@ -137,6 +138,14 @@ TYPE_CLIFFORD = 14
 TYPE_DUAL = 15
 
 TYPE_SPLIT_COMPLEX = 16
+
+TYPE_Pathion = 17
+
+TYPE_Chingon = 18
+
+TYPE_Routon = 19
+
+TYPE_Voudon = 20
 
 ---
 
@@ -394,8 +403,15 @@ Keçeci Number Types:
         
 16: "Split-Complex(in 'real,split' format, e.g., '1.0,0.8')
 
+17: "1.0" + ",0.0" * 31,  # Pathion
 
-Please select Keçeci Number Type (1-16):  1
+18: "1.0" + ",0.0" * 63,  # Chingon
+
+19: "1.0" + ",0.0" * 127,  # Routon
+
+20: "1.0" + ",0.0" * 255,  # Voudon
+
+Please select Keçeci Number Type (1-20):  1
 
 Enter the starting number (e.g., 0 or 2.5, complex:3+4j, rational: 3/4, quaternions: 1)  :  0
 
@@ -673,5 +689,3 @@ Elle n'est pas encore démontrée, et ce module fournit un cadre pour la tester.
 
 ابھی تک یہ ثابت نہیں ہوا ہے، اور یہ ماڈیول اس حدسیہ کی جانچ کے لیے ایک فریم ورک فراہم کرتا ہے۔
 ```
-
-
