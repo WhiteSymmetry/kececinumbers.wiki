@@ -106,6 +106,29 @@ This flexible mechanism provides a rich framework for studying the behavior of n
 
 ## MODULE CONSTANTS: KEÇECİ NUMBER TYPES
 
+type_names = {
+        1: "Positive Real",
+        2: "Negative Real",
+        3: "Complex",
+        4: "Float",
+        5: "Rational",
+        6: "Quaternion",
+        7: "Neutrosophic",
+        8: "Neutro-Complex",
+        9: "Hyperreal",
+        10: "Bicomplex",
+        11: "Neutro-Bicomplex",
+        12: "Octonion",
+        13: "Sedenion",
+        14: "Clifford",
+        15: "Dual",
+        16: "Split-Complex",
+        17: "Pathion",
+        18: "Chingon",
+        19: "Routon",
+        20: "Voudon",
+    }
+
 
 TYPE_POSITIVE_REAL = 1
 
@@ -139,13 +162,13 @@ TYPE_DUAL = 15
 
 TYPE_SPLIT_COMPLEX = 16
 
-TYPE_Pathion = 17
+TYPE_PATHION = 17
 
-TYPE_Chingon = 18
+TYPE_CHINGON = 18
 
-TYPE_Routon = 19
+TYPE_ROUTON = 19
 
-TYPE_Voudon = 20
+TYPE_VOUDON = 20
 
 ---
 
@@ -689,3 +712,5 @@ Elle n'est pas encore démontrée, et ce module fournit un cadre pour la tester.
 
 ابھی تک یہ ثابت نہیں ہوا ہے، اور یہ ماڈیول اس حدسیہ کی جانچ کے لیے ایک فریم ورک فراہم کرتا ہے۔
 ```
+
+
