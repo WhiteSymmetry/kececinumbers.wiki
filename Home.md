@@ -22,9 +22,11 @@
 [![Binder](https://terrarium.evidencepub.io/badge_logo.svg)](https://terrarium.evidencepub.io/v2/gh/WhiteSymmetry/kececinumbers/HEAD)
 
 [![PyPI version](https://badge.fury.io/py/kececinumbers.svg)](https://badge.fury.io/py/kececinumbers)
-[![PyPI Downloads](https://static.pepy.tech/badge/kececinumbers)](https://pepy.tech/projects/kececinumbers)
 [![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg)](CODE_OF_CONDUCT.md)
 [![Linted with Ruff](https://img.shields.io/badge/Linted%20with-Ruff-green?logo=python&logoColor=white)](https://github.com/astral-sh/ruff)
+
+[![PyPI Downloads](https://static.pepy.tech/badge/kececinumbers)](https://pepy.tech/projects/kececinumbers)
+![PyPI Downloads](https://img.shields.io/pypi/dm/kececinumbers?logo=pypi&label=PyPi%20downloads)
 
 ---
 
@@ -210,6 +212,8 @@ The following example generates and visualizes a Keçeci sequence with POSITIVE_
 import kececinumbers as kn
 import matplotlib.pyplot as plt
 from typing import Any, Dict, List, Tuple
+import logging
+logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 
 if __name__ == "__main__":
     # Call the interactive function from the Keçeci Numbers module
@@ -231,6 +235,8 @@ or
 ```python
 import matplotlib.pyplot as plt
 import kececinumbers as kn
+import logging
+logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 
 sequence = kn.get_with_params(
     kececi_type_choice=kn.TYPE_POSITIVE_REAL,
@@ -259,6 +265,8 @@ The following example generates and visualizes a Keçeci sequence with complex n
 ```python
 import matplotlib.pyplot as plt
 import kececinumbers as kn
+import logging
+logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 
 # Generate a Keçeci sequence with specific parameters
 # Type: Complex Number, Iterations: 60
@@ -332,6 +340,8 @@ https://zenodo.org/records/
 ```python
 import matplotlib.pyplot as plt
 import kececinumbers as kn
+import logging
+logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 
 print("--- Interactive Test ---")
 
@@ -349,7 +359,7 @@ if seq_interactive:
         "Positive Real", "Negative Real", "Complex", "Float", "Rational", 
         "Quaternion", "Neutrosophic", "Neutro-Complex", "Hyperreal", 
         "Bicomplex", "Neutro-Bicomplex", "Octonion", "Sedenion", "Clifford",
-        "Dual", "Split-Complex"
+        "Dual", "Split-Complex", "Pathion", "Chingon", "Routon", "Voudon", "Super Real", "Ternary",
     ]
     # type_name'i params sözlüğüne ekleyerek raporu zenginleştirelim
     params['type_name'] = type_names[type_choice - 1]
@@ -371,6 +381,8 @@ else:
 ```python
 import matplotlib.pyplot as plt
 import kececinumbers as kn
+import logging
+logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 
 # Matplotlib grafiklerinin notebook içinde gösterilmesini sağla
 %matplotlib inline
@@ -478,6 +490,8 @@ Enter the number of iterations (positive integer: e.g., 30):  30
 ```python
 import matplotlib.pyplot as plt
 import kececinumbers as kn
+import logging
+logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 
 # ==============================================================================
 # --- Interactive Test ---
