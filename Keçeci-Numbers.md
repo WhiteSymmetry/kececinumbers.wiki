@@ -4,7 +4,7 @@
 # Keçeci Numbers <img src="docs/logo.jpg" alt="Keçeci Numbers" align="right" height="140"/>
 
 [![PyPI version](https://badge.fury.io/py/kececinumbers.svg)](https://badge.fury.io/py/kececinumbers/)
-[![License: AGPL](https://img.shields.io/badge/License-AGPL-yellow.svg)](https://opensource.org/licenses/AGPL)
+[![License: AGPL](https://img.shields.io/badge/License-AGPL-yellow.svg)](https://opensource.org/license/agpl-3-0)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.15377659.svg)](https://doi.org/10.5281/zenodo.15377659)
 [![WorkflowHub DOI](https://img.shields.io/badge/DOI-10.48546%2Fworkflowhub.datafile.14.2-blue)](https://doi.org/10.48546/workflowhub.datafile.14.2)
 [![figshare DOI](https://img.shields.io/badge/DOI-10.6084/m9.figshare.29816414-blue)](https://doi.org/10.6084/m9.figshare.29816414)
@@ -86,16 +86,41 @@ This library provides a unified algorithm that operates on 23 different number t
 
 ---
 
-## What are Keçeci Numbers?
+## Türkçe
+
+### Keçeci Sayıları Nedir?
+
+Keçeci Sayıları, bir başlangıç değerinden özyineli (rekürsif) bir kuralla üretilen sayı dizileridir. Her adımda şu süreç izlenir:
+
+1.  **Ekle ve Kaydet:** Geçerli değere sabit bir artış değeri eklenir ve bu yeni "eklenmiş değer" diziye kaydedilir.
+2.  **Bölmeyi Dene:** "Eklenmiş değer", bir önceki adımda kullanılmayan sayıya (2 veya 3) bölünmeye çalışılır. Bölme başarılı olursa, sonuç bir sonraki eleman olur.
+3.  **ASK (Artır/Azalt ve Kontrol Et) Kuralı:** Eğer sayı bölünemiyor ve ana bileşeni asal ise, türe özgü bir birim değer eklenir veya çıkarılır. Elde edilen bu "değiştirilmiş değer" kaydedilir ve bölme işlemi yeniden denenir.
+4.  **Aktar:** Bölme yine başarısız olursa veya sayı asal değilse, mevcut değer (eklenmiş veya değiştirilmiş değer) doğrudan dizinin bir sonraki elemanı olur.
+
+Bu esnek mekanizma, 23 farklı sayı türünde (Pozitif Reel'den Hiperkomplekse, Nötrosofik'ten Ternary'ye kadar) başarıyla test edilmiş olup, sayı dizilerinin çeşitli cebirsel sistemlerdeki davranışını incelemek için zengin ve evrensel bir çerçeve sunar.
+
+**Son Genişlemeler ve Ulaşılan Olgular:**
+
+Tüm bu türlerde, diziler içinde "Keçeci Asal Sayıları (KPN)" olarak adlandırılan, tekrar eden ve asal olan özel sayılar keşfedilmiştir. Bu KPN'lerin dizilerdeki ardışık konumları arasındaki maksimum boşluklar analiz edildiğinde, boşluk oranının (Cramér'in (log N)² sınırına göre) tüm türlerde 1'in oldukça altında kaldığı ampirik olarak doğrulanmıştır. Bu bulgu, "Keçeci-Cramér Konjektürü"nün sadece klasik sayılarda değil, standart olmayan sayı kümelerinde de geçerli olduğunu göstermekte ve asal-benzeri sayıların dağılımına dair yeni bir bakış açısı kazandırmaktadır.
+
+---
+
+## English
+
+### What are Keçeci Numbers?
 
 Keçeci Numbers are sequences generated from a starting value using a recursive rule. The process for each step is:
 
-1.  **Add & Record:** A fixed increment value is added to the current value. This new "added value" is recorded in the sequence.
-2.  **Attempt Division:** An attempt is made to divide the "added value" by 3 or 2 (whichever was not used in the previous step). If successful, the result becomes the next element.
-3.  **ASK (Augment/Shrink then Check) Rule:** If the number is indivisible and its principal component is **prime**, a type-specific unit value is added or subtracted. This "modified value" is recorded, and the division is re-attempted.
-4.  **Carry Over:** If division fails again, or if the number is not prime, the value itself (either the "added value" or "modified value") becomes the next element in the sequence.
+1.  **Add & Record:** A fixed increment value is added to the current value, and this new "added value" is recorded in the sequence.
+2.  **Attempt Division:** An attempt is made to divide the "added value" by either 2 or 3 (whichever was not used in the previous step). If successful, the result becomes the next element.
+3.  **ASK (Augment/Shrink then Check) Rule:** If the number is indivisible and its principal component is prime, a type‑specific unit value is either added (augment) or subtracted (shrink). This "modified value" is recorded, and the division is re‑attempted.
+4.  **Carry Over:** If division fails again, or if the number is not prime, the current value (either the "added value" or the "modified value") becomes the next element in the sequence.
 
-This flexible mechanism provides a rich framework for studying the behavior of numerical sequences in various algebraic systems.
+This flexible mechanism has been successfully tested across 23 distinct number types—ranging from Positive Real to Hypercomplex, and including Neutrosophic, Ternary, and Quaternionic algebras—providing a rich and universal framework for studying the behavior of numerical sequences in various algebraic systems.
+
+**Recent Extensions and Established Facts:**
+
+Within all of these types, special repeating prime numbers called "Keçeci Prime Numbers (KPN)" have been identified. Analysis of the maximum gaps between consecutive KPN positions in the sequences has empirically confirmed that the gap ratio (normalized by Cramér's (log N)² bound) remains well below 1 for every tested type. This finding demonstrates that the "Keçeci–Cramér Conjecture" holds not only for classical integers but also across non‑standard number systems, offering a new perspective on the distribution of prime‑like numbers.
 
 ## Key Features
 
@@ -305,31 +330,47 @@ The following example generates and visualizes a Keçeci sequence with complex n
 ```python
 import matplotlib.pyplot as plt
 import kececinumbers as kn
-import logging
-logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
+import sympy
+import re
+from collections import Counter
 
-# Generate a Keçeci sequence with specific parameters
-# Type: Complex Number, Iterations: 60
-sequence = kn.get_with_params(
+# ------------------------------------------------------------------
+# Ana program
+# ------------------------------------------------------------------
+seq = kn.get_with_params(
     kececi_type_choice=kn.TYPE_COMPLEX,
     iterations=60,
-    start_value_raw="1+2j",
-    add_value_raw=3.0,
+    start_value_raw="1+1j",
+    add_value_raw="0.1+0.1j",
     include_intermediate_steps=True
 )
 
-# If the sequence was generated successfully, plot it
-if sequence:
-    kn.plot_numbers(sequence, title="Complex Keçeci Numbers Example")
+if seq:
+    kn.plot_numbers(seq, title="Complex Keçeci Numbers Example")
     plt.show()
 
-    # Find the Keçeci Prime Number (KPN) for the sequence
-    kpn = kn.find_kececi_prime_number(sequence)
+    kpn = kn.safe_find_kpn(seq, type_num=3)          # <--- Güvenli KPN bulucu
     if kpn:
         print(f"\nKeçeci Prime Number (KPN) found for this sequence: {kpn}")
+    else:
+        print("\nKPN bulunamadı.")
 ```
 
 ![Keçeci Numbers Example](https://github.com/WhiteSymmetry/kececinumbers/blob/main/examples/kn-c.png?raw=true)
+
+```python
+import kececinumbers as kn
+
+seq = kn.get_with_params(
+    kececi_type_choice=kn.TYPE_COMPLEX,
+    iterations=60,
+    start_value_raw="1+1j",
+    add_value_raw="0.1+0.1j",
+    include_intermediate_steps=True
+)
+kpn = kn.safe_find_kpn(seq, type_num=3)  # type_num isteğe bağlı
+print(kpn)
+```
 
 ---
 
@@ -441,7 +482,13 @@ if seq:
     # plot_numbers fonksiyonuna artık doğru şekilde SADECE listeyi gönderiyoruz.
     kn.plot_numbers(seq, title=f"Interactive Keçeci Numbers ({params.get('type_name', '')})")
     # Grafiği göstermek için plt.show() ekleyelim
-    plt.show() 
+    plt.show()
+
+    kpn = kn.safe_find_kpn(seq)          # <--- Güvenli KPN bulucu
+    if kpn:
+        print(f"\nKeçeci Prime Number (KPN) found for this sequence: {kpn}")
+    else:
+        print("\nKPN bulunamadı.")
 else:
     print("\nSequence generation failed or was cancelled.")
 
@@ -534,49 +581,57 @@ Enter the number of iterations (positive integer: e.g., 30):  30
 import matplotlib.pyplot as plt
 import kececinumbers as kn
 import logging
+import sympy
+import re
+from collections import Counter
+from typing import List, Any, Optional
+
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 
 # ==============================================================================
 # --- Interactive Test ---
 # ==============================================================================
 print("--- Interactive Test ---")
-
-# DÜZELTME: Fonksiyondan dönen 2 değeri ayrı değişkenlere alıyoruz.
-# Sadece diziye ihtiyacımız olduğu için 'params'ı şimdilik kullanmayacağız.
-seq_interactive, params_interactive = kn.get_interactive() 
-
-# Dizi başarılı bir şekilde oluşturulduysa (boş değilse) grafiği çiz
+seq_interactive, params_interactive = kn.get_interactive()
 if seq_interactive:
     kn.plot_numbers(seq_interactive, "Interactive Keçeci Numbers")
+    kpn = kn.safe_find_kpn(seq_interactive)
+    if kpn:
+        print(f"Interactive sequence KPN: {kpn}")
+    else:
+        print("Interactive sequence: KPN bulunamadı.")
 
 # ==============================================================================
-# --- Random Type Test (Bu kısım zaten doğruydu) ---
+# --- Random Type Test ---
 # ==============================================================================
 print("\n--- Random Type Test (60 Keçeci Steps) ---")
-# num_iterations burada Keçeci adımı sayısıdır
-seq_random = kn.get_random_type(num_iterations=60) 
+seq_random = kn.get_random_type(num_iterations=60)
 if seq_random:
     kn.plot_numbers(seq_random, "Random Type Keçeci Numbers")
+    kpn = kn.safe_find_kpn(seq_random)
+    if kpn:
+        print(f"Random type sequence KPN: {kpn}")
+    else:
+        print("Random type sequence: KPN bulunamadı.")
 
 # ==============================================================================
-# --- Fixed Params Test (Bu kısım da zaten doğruydu) ---
+# --- Fixed Params Test (Complex, 60 Keçeci Steps) ---
 # ==============================================================================
 print("\n--- Fixed Params Test (Complex, 60 Keçeci Steps) ---")
 seq_fixed = kn.get_with_params(
-    kececi_type_choice=kn.TYPE_COMPLEX, 
-    iterations=60, 
-    start_value_raw="1+2j", 
-    add_value_raw=3.0,
+    kececi_type_choice=kn.TYPE_COMPLEX,
+    iterations=60,
+    start_value_raw="1+1j",
+    add_value_raw="0.1+0.1j",
     include_intermediate_steps=True
 )
 if seq_fixed:
     kn.plot_numbers(seq_fixed, "Fixed Params (Complex) Keçeci Numbers")
-
-# İsterseniz find_kececi_prime_number'ı ayrıca da çağırabilirsiniz:
-if seq_fixed:
-    kpn_direct = kn.find_kececi_prime_number(seq_fixed)
-    if kpn_direct is not None:
-        print(f"\nDirect call to find_kececi_prime_number for fixed numbers: {kpn_direct}")
+    kpn = kn.safe_find_kpn(seq_fixed)
+    if kpn:
+        print(f"Fixed params sequence KPN: {kpn}")
+    else:
+        print("Fixed params sequence: KPN bulunamadı.")
 
 # ==============================================================================
 # --- Tüm Grafikleri Göster ---
