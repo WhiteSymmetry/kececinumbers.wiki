@@ -1,7 +1,7 @@
 # Keçeci Numbers: Keçeci Sayıları (Keçeci Conjecture)
 ---
 
-# Keçeci Numbers <img src="docs/logo.jpg" alt="Keçeci Numbers" align="right" height="140"/>
+# Keçeci Numbers <img src="https://github.com/WhiteSymmetry/kececinumbers/blob/main/docs/logo.jpg" alt="Keçeci Numbers" align="right" height="140"/>
 
 [![PyPI version](https://badge.fury.io/py/kececinumbers.svg)](https://badge.fury.io/py/kececinumbers/)
 [![License: AGPL](https://img.shields.io/badge/License-AGPL-yellow.svg)](https://opensource.org/license/agpl-3-0)
@@ -31,6 +31,7 @@
 [![PyPI Downloads](https://static.pepy.tech/badge/kececinumbers)](https://pepy.tech/projects/kececinumbers)
 ![PyPI Downloads](https://img.shields.io/pypi/dm/kececinumbers?logo=pypi&label=PyPi%20downloads)
 [![PyPI Downloads](https://static.pepy.tech/personalized-badge/kececinumbers?period=total&units=INTERNATIONAL_SYSTEM&left_color=BLACK&right_color=GREEN&left_text=downloads)](https://pepy.tech/projects/kececinumbers)
+[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/WhiteSymmetry/kececinumbers)
 
 ---
 
@@ -258,7 +259,7 @@ conda install -c bilgi kececinumbers
 # Install with Pip
 pip install kececinumbers
 
-# extras_require
+# extras_require: only old versions
 
 # Pip için explicit
 quaternion-pip: ["numpy-quaternion"]: pip install numpy-quaternion
